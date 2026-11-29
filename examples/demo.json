@@ -1,0 +1,46 @@
+{
+ "requests": [
+  {
+   "id": "long",
+   "arrival": 0,
+   "prompt_tokens": 1536,
+   "max_new": 48
+  },
+  {
+   "id": "short-a",
+   "arrival": 1,
+   "prompt_tokens": 32,
+   "max_new": 8
+  },
+  {
+   "id": "short-b",
+   "arrival": 1,
+   "prompt_tokens": 48,
+   "max_new": 8
+  },
+  {
+   "id": "short-c",
+   "arrival": 2,
+   "prompt_tokens": 16,
+   "max_new": 12
+  },
+  {
+   "id": "huge",
+   "arrival": 3,
+   "prompt_tokens": 100000,
+   "max_new": 16
+  },
+  {
+   "id": "cancel-me",
+   "arrival": 2,
+   "prompt_tokens": 64,
+   "max_new": 64
+  }
+ ],
+ "cancellations": [
+  {
+   "id": "cancel-me",
+   "tick": 9
+  }
+ ]
+}

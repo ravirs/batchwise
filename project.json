@@ -1,0 +1,153 @@
+{
+  "id": "01",
+  "name": "LLM Inference Scheduler",
+  "tagline": "Static vs continuous vs chunked batching with KV-block admission on a deterministic tick simulator",
+  "track": "ai",
+  "track_order": 3,
+  "stack": "Python 3.11+ · standard library",
+  "language": "python",
+  "loc_budget": 900,
+  "src": [
+    "src/infsched"
+  ],
+  "prd": "claudeprojects/01_llm_inference_scheduler.pdf",
+  "commands": {
+    "test": [
+      "{python}",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "demo": [
+      "{python}",
+      "-m",
+      "infsched",
+      "demo"
+    ],
+    "bench": [
+      "{python}",
+      "benchmarks/bench.py",
+      "--quick"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "FR-01",
+      "priority": "P0",
+      "title": "Request intake: validate IDs/tokens, statuses queued/running/completed/canceled/rejected",
+      "tests": [
+        "T01",
+        "T03"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "priority": "P0",
+      "title": "FCFS static and continuous batching behind one policy interface, token budget + max sequences",
+      "tests": [
+        "T02",
+        "T04"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "priority": "P0",
+      "title": "KV block charging/release, queue when full, reject never-fitting requests",
+      "tests": [
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "priority": "P0",
+      "title": "Event log + metrics: queue depth, active seqs, block utilization, TTFT, ITL, E2E",
+      "tests": [
+        "T01",
+        "T04"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "priority": "P1",
+      "title": "Chunked prefill, aging fairness, cancellation, same-trace policy comparison",
+      "tests": [
+        "T05",
+        "T03"
+      ]
+    }
+  ],
+  "tests": {
+    "T01": "Single request (prompt 8, out 3, budget 4): prefill + exactly three decodes, TTFT from log",
+    "T02": "Long+short together: static cohort semantics vs continuous slot replacement",
+    "T03": "Infeasible, duplicate, cancel in queue and during decode; unique terminal events, no leaks",
+    "T04": "Overload: per-tick token/memory bounds, progress, deterministic replay (all policies, both reserve modes)",
+    "T05": "Aging stress: old low-priority request vs burst of younger high-priority requests"
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Trace parser, state machine, single-request execution, invariant tests",
+      "requirements": [
+        "FR-01",
+        "FR-04"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "FCFS static and continuous policies, budgeted admission, cancellation",
+      "requirements": [
+        "FR-02",
+        "FR-03"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Chunked prefill, aging, benchmark and README",
+      "requirements": [
+        "FR-05"
+      ]
+    }
+  ],
+  "demo_script": [
+    "python -m infsched demo  (1 long + 3 short requests, an impossible request, a mid-decode cancel)",
+    "Read the slot-utilization strips: static idles while the long request drains",
+    "Compare p95 TTFT and makespan across policies",
+    "Explain why reserve=max admission is conservative but deadlock-free; show --reserve dynamic preemption"
+  ],
+  "interview": [
+    {
+      "q": "Why does continuous batching help?",
+      "a": "It refills slots as soon as a sequence finishes while others keep decoding, so fewer slots idle. Cost: scheduler complexity and a different latency distribution."
+    },
+    {
+      "q": "What distinguishes prefill and decode?",
+      "a": "Prefill processes all prompt tokens and populates KV state (compute-bound, parallel); decode emits one token per step reading that state (memory-bound). Real costs depend on model, hardware, sequence length and kernels - unlike this simple cost model."
+    },
+    {
+      "q": "How would you prevent KV deadlock?",
+      "a": "Reserve worst-case capacity at admission (this MVP), or allow controlled preemption with recompute/swap. Never hold blocks while waiting forever for another block."
+    },
+    {
+      "q": "How do you handle overload?",
+      "a": "Bound queues, reject infeasible work, enforce deadlines and rate limits, and expose queueing and tail latency rather than hiding failed requests."
+    },
+    {
+      "q": "How would you productionize it?",
+      "a": "Connect a real backend, calibrate cost per shape, make dispatch and cancellation asynchronous, add multi-GPU placement and validate real TTFT/TPOT and memory telemetry."
+    }
+  ],
+  "integrations": [
+    "02 Paged KV Cache via a BlockPool adapter"
+  ],
+  "limitations": [
+    "No GPU, tokenizer, HTTP server or speculative decoding",
+    "Ticks are simulated units; wall-clock only measures simulator overhead"
+  ],
+  "problem": "Model servers must share limited decode capacity among requests with different arrival times, prompt and output lengths. Static batches waste slots and short requests wait behind long prefills. This simulator makes the latency / throughput / fairness / memory-admission trade-off measurable without a GPU.",
+  "highlights": [
+    "Continuous batching cut makespan from 2,560 to 1,123 ticks at high load versus static cohorts; chunked prefill cut p95 time-to-first-token from 18.5 to 8 ticks at the same throughput.",
+    "A dynamic-reservation mode livelocked (the same request was preempted and re-admitted every tick) until admission was frozen after a memory stall - a nice example of why vLLM-style schedulers prioritise preempted work.",
+    "Every tick asserts capacity invariants (token budget, active sequences, block ownership), so any policy bug fails loudly instead of skewing results."
+  ]
+}

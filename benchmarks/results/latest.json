@@ -1,0 +1,382 @@
+{
+ "project": "01",
+ "generated_at": "2026-11-28T23:56:56+00:00",
+ "mode": "quick",
+ "python": "3.14.2",
+ "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "params": {
+  "n": 300,
+  "seeds": [
+   1,
+   2
+  ],
+  "loads": {
+   "low": 0.08,
+   "medium": 0.16,
+   "high": 0.3
+  },
+  "max_sequences": 16,
+  "token_budget": 512,
+  "block_size": 16,
+  "num_blocks": 1024,
+  "prefill_chunk": 128
+ },
+ "headline": {
+  "high_makespan_static": 2560.5,
+  "high_makespan_continuous": 1123,
+  "high_makespan_chunked": 1123,
+  "high_ttft_p95_static": 1396,
+  "high_ttft_p95_continuous": 18.5,
+  "high_ttft_p95_chunked": 8
+ },
+ "targets": [
+  {
+   "name": "low load: >=10% shorter makespan or better TTFT vs static",
+   "target": "hypothesis",
+   "actual": "continuous makespan 3969.5 vs static 4016.5; ttft_p95 2.5 vs 129.5",
+   "met": true
+  },
+  {
+   "name": "medium load: >=10% shorter makespan or better TTFT vs static",
+   "target": "hypothesis",
+   "actual": "continuous makespan 2022 vs static 2538; ttft_p95 3 vs 590.5",
+   "met": true
+  },
+  {
+   "name": "high load: >=10% shorter makespan or better TTFT vs static",
+   "target": "hypothesis",
+   "actual": "continuous makespan 1123 vs static 2560.5; ttft_p95 18.5 vs 1396",
+   "met": true
+  }
+ ],
+ "summary": [
+  {
+   "load": "low",
+   "policy": "static",
+   "makespan": 4016.5,
+   "throughput": 2.77,
+   "ttft_p95": 129.5,
+   "itl_p95": 1
+  },
+  {
+   "load": "low",
+   "policy": "continuous",
+   "makespan": 3969.5,
+   "throughput": 2.8,
+   "ttft_p95": 2.5,
+   "itl_p95": 1
+  },
+  {
+   "load": "low",
+   "policy": "chunked",
+   "makespan": 3969.5,
+   "throughput": 2.8,
+   "ttft_p95": 3,
+   "itl_p95": 1
+  },
+  {
+   "load": "medium",
+   "policy": "static",
+   "makespan": 2538,
+   "throughput": 4.38,
+   "ttft_p95": 590.5,
+   "itl_p95": 1
+  },
+  {
+   "load": "medium",
+   "policy": "continuous",
+   "makespan": 2022,
+   "throughput": 5.5,
+   "ttft_p95": 3,
+   "itl_p95": 1
+  },
+  {
+   "load": "medium",
+   "policy": "chunked",
+   "makespan": 2022,
+   "throughput": 5.5,
+   "ttft_p95": 3,
+   "itl_p95": 1
+  },
+  {
+   "load": "high",
+   "policy": "static",
+   "makespan": 2560.5,
+   "throughput": 4.34,
+   "ttft_p95": 1396,
+   "itl_p95": 1
+  },
+  {
+   "load": "high",
+   "policy": "continuous",
+   "makespan": 1123,
+   "throughput": 9.9,
+   "ttft_p95": 18.5,
+   "itl_p95": 2
+  },
+  {
+   "load": "high",
+   "policy": "chunked",
+   "makespan": 1123,
+   "throughput": 9.9,
+   "ttft_p95": 8,
+   "itl_p95": 1
+  }
+ ],
+ "rows": [
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 1,
+   "policy": "static",
+   "makespan": 3976,
+   "throughput": 2.672,
+   "ttft_p50": 65,
+   "ttft_p95": 130,
+   "itl_p95": 1,
+   "peak_blocks": 338,
+   "max_wait": 140,
+   "sim_wall_s": 0.029
+  },
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 1,
+   "policy": "continuous",
+   "makespan": 3976,
+   "throughput": 2.672,
+   "ttft_p50": 1,
+   "ttft_p95": 2,
+   "itl_p95": 1,
+   "peak_blocks": 442,
+   "max_wait": 5,
+   "sim_wall_s": 0.032
+  },
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 1,
+   "policy": "chunked",
+   "makespan": 3976,
+   "throughput": 2.672,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 442,
+   "max_wait": 4,
+   "sim_wall_s": 0.032
+  },
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 2,
+   "policy": "static",
+   "makespan": 4057,
+   "throughput": 2.8671,
+   "ttft_p50": 56,
+   "ttft_p95": 129,
+   "itl_p95": 1,
+   "peak_blocks": 544,
+   "max_wait": 148,
+   "sim_wall_s": 0.029
+  },
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 2,
+   "policy": "continuous",
+   "makespan": 3963,
+   "throughput": 2.9352,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 581,
+   "max_wait": 6,
+   "sim_wall_s": 0.029
+  },
+  {
+   "load": "low",
+   "rate": 0.08,
+   "seed": 2,
+   "policy": "chunked",
+   "makespan": 3963,
+   "throughput": 2.9352,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 529,
+   "max_wait": 5,
+   "sim_wall_s": 0.03
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 1,
+   "policy": "static",
+   "makespan": 2504,
+   "throughput": 4.2428,
+   "ttft_p50": 369,
+   "ttft_p95": 583,
+   "itl_p95": 1,
+   "peak_blocks": 549,
+   "max_wait": 661,
+   "sim_wall_s": 0.024
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 1,
+   "policy": "continuous",
+   "makespan": 1997,
+   "throughput": 5.32,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 581,
+   "max_wait": 5,
+   "sim_wall_s": 0.023
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 1,
+   "policy": "chunked",
+   "makespan": 1997,
+   "throughput": 5.32,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 529,
+   "max_wait": 4,
+   "sim_wall_s": 0.022
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 2,
+   "policy": "static",
+   "makespan": 2572,
+   "throughput": 4.5226,
+   "ttft_p50": 261,
+   "ttft_p95": 598,
+   "itl_p95": 1,
+   "peak_blocks": 616,
+   "max_wait": 670,
+   "sim_wall_s": 0.026
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 2,
+   "policy": "continuous",
+   "makespan": 2047,
+   "throughput": 5.6825,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 874,
+   "max_wait": 8,
+   "sim_wall_s": 0.024
+  },
+  {
+   "load": "medium",
+   "rate": 0.16,
+   "seed": 2,
+   "policy": "chunked",
+   "makespan": 2047,
+   "throughput": 5.6825,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 874,
+   "max_wait": 5,
+   "sim_wall_s": 0.025
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 1,
+   "policy": "static",
+   "makespan": 2488,
+   "throughput": 4.2701,
+   "ttft_p50": 784,
+   "ttft_p95": 1430,
+   "itl_p95": 1,
+   "peak_blocks": 549,
+   "max_wait": 1490,
+   "sim_wall_s": 0.023
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 1,
+   "policy": "continuous",
+   "makespan": 1093,
+   "throughput": 9.72,
+   "ttft_p50": 1,
+   "ttft_p95": 7,
+   "itl_p95": 1,
+   "peak_blocks": 1018,
+   "max_wait": 10,
+   "sim_wall_s": 0.02
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 1,
+   "policy": "chunked",
+   "makespan": 1093,
+   "throughput": 9.72,
+   "ttft_p50": 1,
+   "ttft_p95": 3,
+   "itl_p95": 1,
+   "peak_blocks": 884,
+   "max_wait": 7,
+   "sim_wall_s": 0.02
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 2,
+   "policy": "static",
+   "makespan": 2633,
+   "throughput": 4.4178,
+   "ttft_p50": 622,
+   "ttft_p95": 1362,
+   "itl_p95": 1,
+   "peak_blocks": 549,
+   "max_wait": 1483,
+   "sim_wall_s": 0.026
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 2,
+   "policy": "continuous",
+   "makespan": 1153,
+   "throughput": 10.0885,
+   "ttft_p50": 3,
+   "ttft_p95": 30,
+   "itl_p95": 3,
+   "peak_blocks": 1018,
+   "max_wait": 38,
+   "sim_wall_s": 0.022
+  },
+  {
+   "load": "high",
+   "rate": 0.3,
+   "seed": 2,
+   "policy": "chunked",
+   "makespan": 1153,
+   "throughput": 10.0885,
+   "ttft_p50": 1,
+   "ttft_p95": 13,
+   "itl_p95": 1,
+   "peak_blocks": 884,
+   "max_wait": 27,
+   "sim_wall_s": 0.022
+  }
+ ],
+ "runtime_s": 0.48,
+ "notes": "Units are simulated ticks/token-cost units; wall-clock only measures simulator overhead."
+}

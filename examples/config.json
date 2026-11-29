@@ -1,0 +1,1 @@
+{"max_sequences": 16, "token_budget": 512, "block_size": 16, "num_blocks": 1024, "prefill_chunk": 128, "aging_rate": 0.05}
