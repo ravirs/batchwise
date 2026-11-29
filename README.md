@@ -13,7 +13,7 @@ Model servers must share limited decode capacity among requests with different a
 - A dynamic-reservation mode livelocked (the same request was preempted and re-admitted every tick) until admission was frozen after a memory stall - a nice example of why vLLM-style schedulers prioritise preempted work.
 - Every tick asserts capacity invariants (token budget, active sequences, block ownership), so any policy bug fails loudly instead of skewing results.
 
-Project page: https://ravirs.github.io/batchwise/ · by [Ravindra Sawant](https://www.linkedin.com/in/ravindra-sawant-7164193/)
+Project page: https://ravirs.github.io/batchwise/ · by [Ravindra Sawant](https://www.linkedin.com/in/ravindra-sawant-7164193/) · [all my work](https://ravirs.github.io/)
 <!-- standalone:end -->
 
 ## Overview
@@ -63,6 +63,8 @@ No GPU execution, tokenizer, HTTP server, distributed serving or speculative dec
 | Storage & data systems | [Strata](https://github.com/ravirs/strata) · [Tidelog](https://github.com/ravirs/tidelog) · [Floe](https://github.com/ravirs/floe) · [Flint](https://github.com/ravirs/flint) · [Watermark](https://github.com/ravirs/watermark) · [Warden](https://github.com/ravirs/warden) · [SnapshotDB](https://github.com/ravirs/snapshotdb) |
 | AI infrastructure | [Nearline](https://github.com/ravirs/nearline) · [KVPager](https://github.com/ravirs/kvpager) · [Steadyhand](https://github.com/ravirs/steadyhand) · [Toolgate](https://github.com/ravirs/toolgate) |
 | Distributed systems | [Quorum](https://github.com/ravirs/quorum) · [Tandem](https://github.com/ravirs/tandem) · [Burrow](https://github.com/ravirs/burrow) |
+
+Everything else I build (iOS apps, ML/AI tools): **https://ravirs.github.io/**
 
 *Built with [Claude Code](https://claude.com/claude-code) as an AI pair programmer from a written spec, then reviewed and verified with the acceptance tests and benchmarks above.*
 <!-- series:end -->
