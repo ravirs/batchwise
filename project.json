@@ -149,5 +149,10 @@
     "Continuous batching cut makespan from 2,560 to 1,123 ticks at high load versus static cohorts; chunked prefill cut p95 time-to-first-token from 18.5 to 8 ticks at the same throughput.",
     "A dynamic-reservation mode livelocked (the same request was preempted and re-admitted every tick) until admission was frozen after a memory stall - a nice example of why vLLM-style schedulers prioritise preempted work.",
     "Every tick asserts capacity invariants (token budget, active sequences, block ownership), so any policy bug fails loudly instead of skewing results."
-  ]
+  ],
+  "brand": "Batchwise",
+  "slug": "batchwise",
+  "description": "LLM inference scheduler simulator: static vs continuous vs chunked-prefill batching",
+  "repo": "https://github.com/ravirs/batchwise",
+  "page": "https://ravirs.github.io/batchwise/"
 }

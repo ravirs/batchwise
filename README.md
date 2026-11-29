@@ -1,12 +1,28 @@
-# 01 · LLM Inference Scheduler
+<!-- standalone:begin -->
+# Batchwise
 
+**LLM inference scheduler simulator: static vs continuous vs chunked-prefill batching.**
+
+[![ci](https://github.com/ravirs/batchwise/actions/workflows/ci.yml/badge.svg)](https://github.com/ravirs/batchwise/actions/workflows/ci.yml) [![page](https://img.shields.io/badge/page-batchwise-2a78d6)](https://ravirs.github.io/batchwise/) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Model servers must share limited decode capacity among requests with different arrival times, prompt and output lengths. Static batches waste slots and short requests wait behind long prefills. This simulator makes the latency / throughput / fairness / memory-admission trade-off measurable without a GPU.
+
+**Highlights**
+
+- Continuous batching cut makespan from 2,560 to 1,123 ticks at high load versus static cohorts; chunked prefill cut p95 time-to-first-token from 18.5 to 8 ticks at the same throughput.
+- A dynamic-reservation mode livelocked (the same request was preempted and re-admitted every tick) until admission was frozen after a memory stall - a nice example of why vLLM-style schedulers prioritise preempted work.
+- Every tick asserts capacity invariants (token budget, active sequences, block ownership), so any policy bug fails loudly instead of skewing results.
+
+Project page: https://ravirs.github.io/batchwise/ · by [Ravindra Sawant](https://www.linkedin.com/in/ravindra-sawant-7164193/)
+<!-- standalone:end -->
+
+## Overview
 Deterministic, GPU-free simulator for comparing LLM serving schedulers: **FCFS static batching**, **continuous
-batching** and **chunked prefill with aging**, all with KV-block memory admission. Built to the PRD in
-`claudeprojects/01_llm_inference_scheduler.pdf`.
+batching** and **chunked prefill with aging**, all with KV-block memory admission. Built to a four-page product spec (requirements below).
 
 ## Quickstart
 ```bash
-cd projects/01-llm-inference-scheduler
+pip install -r requirements.txt
 PYTHONPATH=src python -m infsched demo                       # one-command demo
 PYTHONPATH=src python -m infsched simulate --trace examples/mixed.json --policy continuous --seed 42 --out report.json
 PYTHONPATH=src python -m infsched compare --trace examples/mixed.json --config examples/config.json
@@ -38,3 +54,15 @@ and max wait. The ≥10% makespan / better-TTFT target is a **hypothesis** check
 ## Limitations
 No GPU execution, tokenizer, HTTP server, distributed serving or speculative decoding. Completion means
 `max_new` tokens were generated (no EOS prediction). Not a production SLO.
+
+<!-- series:begin -->
+## More systems I've built from scratch
+
+| Area | Projects |
+|---|---|
+| Storage & data systems | [Strata](https://github.com/ravirs/strata) · [Tidelog](https://github.com/ravirs/tidelog) · [Floe](https://github.com/ravirs/floe) · [Flint](https://github.com/ravirs/flint) · [Watermark](https://github.com/ravirs/watermark) · [Warden](https://github.com/ravirs/warden) · [SnapshotDB](https://github.com/ravirs/snapshotdb) |
+| AI infrastructure | [Nearline](https://github.com/ravirs/nearline) · [KVPager](https://github.com/ravirs/kvpager) · [Steadyhand](https://github.com/ravirs/steadyhand) · [Toolgate](https://github.com/ravirs/toolgate) |
+| Distributed systems | [Quorum](https://github.com/ravirs/quorum) · [Tandem](https://github.com/ravirs/tandem) · [Burrow](https://github.com/ravirs/burrow) |
+
+*Built with [Claude Code](https://claude.com/claude-code) as an AI pair programmer from a written spec, then reviewed and verified with the acceptance tests and benchmarks above.*
+<!-- series:end -->
